@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070a18">
+<meta name="description" content="سبارك آي كيو - اختبار ذكاء بأسئلة لا نهائية: تسلسلات، مصفوفات، تدوير، منطق، ذاكرة وحساب سريع.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Spark IQ - سبارك آي كيو</title>
+<style>
+:root{--bg:#070a18;--bg2:#0e1330;--cy:#19e0ff;--pk:#ff4fa8;--yl:#ffd23a;--vi:#7c5cff;--gn:#2be38a;--rd:#ff4d5e;--tx:#eef1ff;--mu:#9aa3c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;overscroll-behavior:none}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(25,224,255,.18),transparent 60%),var(--bg)}
+#app{max-width:520px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.scr{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:14px 0 18px;touch-action:pan-y}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);font-size:19px;display:grid;place-items:center;cursor:pointer}
+.pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:800;font-size:15px}
+.logo{text-align:center;margin:22px 0 6px}
+.logo b{display:block;font-size:56px;letter-spacing:2px;font-weight:900;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(124,92,255,.55))}
+.logo span{color:var(--mu);font-size:15px}
+.brain{font-size:64px;text-align:center;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:19px;font-weight:900;color:#06091a;background:linear-gradient(90deg,var(--cy),#7be7ff);cursor:pointer;margin-top:12px;font-family:inherit;box-shadow:0 8px 24px rgba(25,224,255,.25)}
+.btn.vi{background:linear-gradient(90deg,var(--vi),#a48bff);color:#fff;box-shadow:0 8px 24px rgba(124,92,255,.3)}
+.btn.pk{background:linear-gradient(90deg,var(--pk),#ff8fc8);box-shadow:0 8px 24px rgba(255,79,168,.28)}
+.btn.gh{background:rgba(255,255,255,.07);color:var(--tx);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.btn small{display:block;font-size:12.5px;font-weight:600;opacity:.8;margin-top:3px}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stats .card{flex:1;text-align:center;padding:10px 6px}
+.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--mu)}
+h2{margin:6px 0 4px;font-size:24px}
+p.mu{color:var(--mu);line-height:1.7;margin:6px 0;font-size:15px}
+ul.rules{margin:8px 0;padding:0 20px 0 0;line-height:1.9;color:var(--mu);font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(124,92,255,.2);border:1px solid rgba(124,92,255,.5);font-weight:800;font-size:14px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.tbar i{background:linear-gradient(90deg,var(--gn),var(--yl) 60%,var(--rd));transition:width .1s linear}
+.qwrap{margin-top:12px;text-align:center}
+.qtitle{font-size:19px;font-weight:800;line-height:1.55;margin:10px 4px}
+.seqrow{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:8px 0}
+.sq{min-width:46px;height:52px;padding:0 6px;border-radius:12px;display:grid;place-items:center;font-size:25px;font-weight:900;background:rgba(25,224,255,.1);border:1px solid rgba(25,224,255,.4)}
+.sq.q{background:rgba(255,79,168,.15);border-color:var(--pk);color:var(--pk)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(270px,70vw);margin:8px auto}
+.mc svg,.rotmain svg{display:block;width:100%}
+.rotmain{width:150px;margin:8px auto}
+.stm{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:6px 14px;margin:8px 0;text-align:right}
+.stm p{margin:9px 0;font-size:18px;line-height:1.6}
+.mexpr{font-size:38px;font-weight:900;padding:18px 0;letter-spacing:1px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.c1{grid-template-columns:1fr}.opts.c2{grid-template-columns:1fr 1fr}.opts.c3{grid-template-columns:1fr 1fr 1fr}
+.opt{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);border-radius:15px;min-height:58px;padding:8px;font-size:21px;font-weight:800;cursor:pointer;font-family:inherit;display:grid;place-items:center}
+.opt svg{width:100%;max-width:84px}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:var(--cy);background:rgba(25,224,255,.18)}
+.opt.good{border-color:var(--gn);background:rgba(43,227,138,.22)}
+.opt.bad{border-color:var(--rd);background:rgba(255,77,94,.22)}
+.opt.gone{opacity:.15;pointer-events:none}
+.hints{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.hints button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--tx);border-radius:12px;padding:10px 4px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer}
+.hints button[disabled]{opacity:.35}
+.mem{display:grid;gap:8px;width:min(330px,86vw);margin:16px auto}
+.mt{aspect-ratio:1;border-radius:12px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);cursor:pointer;transition:background .12s,box-shadow .12s}
+.mt.lit{background:var(--cy);box-shadow:0 0 22px var(--cy)}
+.mt.good{background:var(--gn);box-shadow:0 0 16px var(--gn)}
+.mt.bad{background:var(--rd)}
+.mt.show{background:rgba(255,210,58,.8)}
+#memMsg{color:var(--yl);font-weight:800;min-height:24px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cats button{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--tx);border-radius:16px;padding:16px 6px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
+.cats button b{display:block;font-size:28px;margin-bottom:4px}
+.ring{width:190px;height:190px;border-radius:50%;margin:16px auto 6px;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#101745 55%,transparent 56%),conic-gradient(var(--cy),var(--vi),var(--pk),var(--cy));box-shadow:0 0 40px rgba(124,92,255,.45)}
+.ring b{font-size:64px;line-height:1;display:block}.ring small{color:var(--mu);font-weight:800}
+.rank{text-align:center;font-size:24px;font-weight:900;margin:4px 0}
+.catrow{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;margin:9px 0;font-size:14px}
+.catrow em{font-style:normal;color:var(--mu);text-align:left;font-size:13px}
+.note{font-size:12.5px;color:var(--mu);line-height:1.7;text-align:center;margin-top:12px}
+.sqs{font-size:30px;letter-spacing:4px;text-align:center;margin:10px 0}
+#modal{position:fixed;inset:0;background:rgba(3,5,14,.78);display:none;place-items:center;z-index:9;padding:20px}
+#modal.on{display:grid}
+.mbox{width:min(380px,100%);background:#10153a;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;max-height:84vh;overflow:auto}
+.mbox h3{margin:0 0 8px}
+.hl{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b2150;border:1px solid rgba(255,255,255,.2);padding:10px 18px;border-radius:999px;font-weight:800;z-index:12}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pp .35s ease-out}
+@keyframes pp{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script>
+
+// ===== art.js =====
+// Spark IQ - GRAPHICS department: SVG pieces for puzzles.
+
+const IQ_COLORS = ['#19e0ff', '#ff4fa8', '#ffd23a'];
+const IQ_SHAPES = [0, 1, 2];   // 0 circle, 1 square, 2 triangle
+
+function iq_shapeSvg(shape, cx, cy, r, color, rot) {
+  const f = 'fill="' + color + '" stroke="rgba(255,255,255,.7)" stroke-width="1.6"';
+  const tr = rot ? ' transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')"' : '';
+  if (shape === 0) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" ' + f + '/>';
+  if (shape === 1) return '<rect x="' + (cx - r * 0.9) + '" y="' + (cy - r * 0.9) + '" width="' + (r * 1.8) + '" height="' + (r * 1.8) + '" rx="2" ' + f + tr + '/>';
+  const h = r * 1.15;
+  return '<polygon points="' + cx + ',' + (cy - h) + ' ' + (cx + h) + ',' + (cy + h * 0.8) + ' ' + (cx - h) + ',' + (cy + h * 0.8) + '" ' + f + tr + '/>';
+}
+
+// attrs: { shape 0..2, col 0..2, cnt 0..2 (1-3 items), size 0..2 }
+function iq_cellSvg(a, withBg) {
+  const sizes = [9, 13, 17], cnt = a.cnt + 1;
+  const r = sizes[a.size] * (cnt === 1 ? 1.25 : cnt === 2 ? 1.0 : 0.8);
+  let pos;
+  if (cnt === 1) pos = [[50, 50]];
+  else if (cnt === 2) pos = [[30, 50], [70, 50]];
+  else pos = [[50, 28], [28, 70], [72, 70]];
+  let s = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
+  if (withBg) s += '<rect x="1" y="1" width="98" height="98" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.18)"/>';
+  for (let i = 0; i < cnt; i++) s += iq_shapeSvg(IQ_SHAPES[a.shape], pos[i][0], pos[i][1], r, IQ_COLORS[a.col], 0);
+  return s + '</svg>';
+}
+function iq_unknownSvg() {
+  return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="98" height="98" rx="10" fill="rgba(124,92,255,.18)" stroke="#7c5cff" stroke-dasharray="5 4" stroke-width="2"/><text x="50" y="66" text-anchor="middle" font-size="52" font-weight="900" fill="#b9a8ff" font-family="Arial">?</text></svg>';
+}
+
+// polyomino: cells = [[x,y],...] drawn in a grid box
+function iq_polySvg(cells, color) {
+  let mx = 0, my = 0;
+  cells.forEach(function (c) { mx = Math.max(mx, c[0]); my = Math.max(my, c[1]); });
+  const n = Math.max(mx, my) + 1, u = 84 / Math.max(4, n), ox = (100 - u * (mx + 1)) / 2, oy = (100 - u * (my + 1)) / 2;
+  let s = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="98" height="98" rx="10" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.18)"/>';
+  cells.forEach(function (c) { s += '<rect x="' + (ox + c[0] * u + 1) + '" y="' + (oy + c[1] * u + 1) + '" width="' + (u - 2) + '" height="' + (u - 2) + '" rx="3" fill="' + (color || '#19e0ff') + '" stroke="rgba(255,255,255,.6)"/>'; });
+  // a small dot marks one cell so mirror/rotation is visible on symmetric-looking shapes
+  const d = cells[0];
+  s += '<circle cx="' + (ox + d[0] * u + u / 2) + '" cy="' + (oy + d[1] * u + u / 2) + '" r="' + (u * 0.18) + '" fill="#0b0e1d"/>';
+  return s + '</svg>';
+}
+
+// ===== questions.js =====
+// Spark IQ - PUZZLE department: seeded question generators + ability maths.
+
+function iq_rng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function iq_ri(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
+function iq_pick(r, a) { return a[Math.floor(r() * a.length)]; }
+function iq_shuf(r, a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+const IQ_CATS = {
+  seq:   { name: 'تسلسل الأرقام', ico: '🔢' },
+  mat:   { name: 'مصفوفة الأشكال', ico: '🔷' },
+  rot:   { name: 'تدوير الأشكال', ico: '🧩' },
+  logic: { name: 'المنطق', ico: '🧠' },
+  mem:   { name: 'الذاكرة', ico: '💭' },
+  math:  { name: 'الحساب السريع', ico: '⚡' }
+};
+const IQ_CAT_ORDER = ['seq', 'mat', 'rot', 'logic', 'mem', 'math'];
+
+// ---------- helpers ----------
+function iq_numOpts(r, ans, step, n) {
+  const base = [1, -1, 2, -2, 3, -3, 5, -5, 10, -10];
+  const st = Math.abs(step) || 1;
+  [st, -st, st * 2, -st * 2, st + 1, st - 1].forEach(function (x) { if (x) base.push(x); });
+  const seen = {}; seen[ans] = 1;
+  const out = [];
+  iq_shuf(r, base).forEach(function (d) {
+    if (out.length >= n - 1) return;
+    const v = ans + d;
+    if (!seen[v]) { seen[v] = 1; out.push(v); }
+  });
+  let k = 1;
+  while (out.length < n - 1) { const v = ans + k * 7; if (!seen[v]) { seen[v] = 1; out.push(v); } k++; }
+  return out;
+}
+function iq_finish(r, q, correctHtml, wrongHtmls) {
+  const all = [{ h: correctHtml, c: 1 }].concat(wrongHtmls.map(function (h) { return { h: h, c: 0 }; }));
+  const sh = iq_shuf(r, all);
+  q.opts = sh.map(function (o) { return o.h; });
+  q.ans = 0;
+  sh.forEach(function (o, i) { if (o.c) q.ans = i; });
+  return q;
+}
+
+// ---------- 1) number / letter sequences ----------
+const IQ_PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
+const IQ_SEQG = {
+  arith: function (r, d) { const s = iq_ri(r, 2, 9), a = iq_ri(r, 1, 30), t = []; for (let i = 0; i < 6; i++) t.push(a + s * i); return t; },
+  arithNeg: function (r, d) { const s = iq_ri(r, 3, 8), a = iq_ri(r, 40, 90), t = []; for (let i = 0; i < 6; i++) t.push(a - s * i); return t; },
+  geom: function (r, d) { const m = iq_pick(r, [2, 3]), a = iq_ri(r, 1, 4), t = []; for (let i = 0; i < 6; i++) t.push(a * Math.pow(m, i)); return t; },
+  alt: function (r, d) {
+    const a = iq_ri(r, 1, 12), b = iq_ri(r, 20, 40), s1 = iq_ri(r, 2, 5), s2 = iq_ri(r, 2, 6), t = [];
+    for (let i = 0; i < 6; i++) t.push(i % 2 === 0 ? a + s1 * (i / 2) : b - s2 * ((i - 1) / 2));
+    return t;
+  },
+  sq: function (r, d) { const n = iq_ri(r, 1, 5), k = iq_ri(r, 0, 5), t = []; for (let i = 0; i < 6; i++) t.push((n + i) * (n + i) + k); return t; },
+  cube: function (r, d) { const n = iq_ri(r, 1, 3), t = []; for (let i = 0; i < 6; i++) t.push(Math.pow(n + i, 3)); return t; },
+  tri: function (r, d) { const o = iq_ri(r, 1, 4), t = []; for (let i = 0; i < 6; i++) { const n = o + i; t.push(n * (n + 1) / 2); } return t; },
+  fib: function (r, d) { const t = [iq_ri(r, 1, 5), iq_ri(r, 2, 7)]; for (let i = 2; i < 6; i++) t.push(t[i - 1] + t[i - 2]); return t; },
+  sec: function (r, d) { let a = iq_ri(r, 1, 10); const d0 = iq_ri(r, 1, 4), c = iq_ri(r, 1, 3), t = [a]; for (let i = 0; i < 5; i++) { a += d0 + c * i; t.push(a); } return t; },
+  muladd: function (r, d) { let a = iq_ri(r, 3, 6); const m = iq_pick(r, [2, 3]), k = iq_pick(r, [-3, -2, -1, 1, 2, 3]), t = [a]; for (let i = 0; i < 5; i++) { a = a * m + k; t.push(a); } return t; },
+  muln: function (r, d) { let a = iq_ri(r, 1, 5); const t = [a]; for (let i = 1; i < 6; i++) { a = a * 2 + i; t.push(a); } return t; },
+  mix: function (r, d) {
+    const g = iq_ri(r, 1, 3), b = iq_ri(r, 3, 12), s = iq_ri(r, 2, 6), t = [];
+    for (let i = 0; i < 6; i++) t.push(i % 2 === 0 ? g * Math.pow(2, i / 2) : b + s * ((i - 1) / 2));
+    return t;
+  },
+  prime: function (r, d) { const o = iq_ri(r, 0, 8); return IQ_PRIMES.slice(o, o + 6); }
+};
+const IQ_SEQLV = {
+  1: ['arith'], 2: ['arith', 'arith', 'letters'], 3: ['arithNeg', 'geom', 'letters'], 4: ['alt', 'geom', 'tri', 'letters'],
+  5: ['sq', 'alt', 'tri', 'letters'], 6: ['fib', 'sq', 'tri', 'arithNeg'], 7: ['sec', 'fib', 'cube'], 8: ['muladd', 'sec', 'cube'],
+  9: ['muladd', 'prime', 'muln'], 10: ['muln', 'mix', 'prime', 'muladd']
+};
+function iq_seqQ(r, d) {
+  const kind = iq_pick(r, IQ_SEQLV[d]);
+  const q = { cat: 'seq', title: 'أكمل التسلسل', time: 22 + d * 3 };
+  if (kind === 'letters') {
+    const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', s = iq_ri(r, 1, 3), a = iq_ri(r, 0, 25 - s * 5);
+    const t = []; for (let i = 0; i < 6; i++) t.push(L[a + s * i]);
+    q.html = '<div class="seqrow" dir="ltr">' + t.slice(0, 5).map(function (x) { return '<span class="sq">' + x + '</span>'; }).join('') + '<span class="sq q">؟</span></div>';
+    const ans = t[5], seen = {}; seen[ans] = 1; const w = [];
+    iq_shuf(r, [-2, -1, 1, 2, 3, -3, s, -s]).forEach(function (dd) {
+      const i = L.indexOf(ans) + dd;
+      if (w.length < 3 && i >= 0 && i < 26 && !seen[L[i]]) { seen[L[i]] = 1; w.push(L[i]); }
+    });
+    q.optsLtr = true;
+    return iq_finish(r, q, ans, w);
+  }
+  const t = IQ_SEQG[kind](r, d), ans = t[5], step = t[5] - t[4];
+  q.html = '<div class="seqrow" dir="ltr">' + t.slice(0, 5).map(function (x) { return '<span class="sq">' + x + '</span>'; }).join('') + '<span class="sq q">؟</span></div>';
+  q.optsLtr = true;
+  return iq_finish(r, q, String(ans), iq_numOpts(r, ans, step, 4).map(String));
+}
+
+// ---------- 2) 3x3 shape matrix ----------
+function iq_matQ(r, d) {
+  const k = d <= 3 ? 1 : d <= 6 ? 2 : d <= 8 ? 3 : 4;
+  const attrs = ['shape', 'col', 'cnt', 'size'];
+  const vary = iq_shuf(r, attrs).slice(0, k);
+  const rule = {};
+  attrs.forEach(function (a) {
+    if (vary.indexOf(a) < 0) { rule[a] = { a: 0, b: 0, k: iq_ri(r, 0, 2) }; return; }
+    let pa, pb;
+    if (d <= 3) { if (r() < 0.5) { pa = 1; pb = 0; } else { pa = 0; pb = 1; } }
+    else { pa = iq_pick(r, [1, 2]); pb = iq_pick(r, [1, 2]); }
+    rule[a] = { a: pa, b: pb, k: iq_ri(r, 0, 2) };
+  });
+  function cell(row, col) { const o = {}; attrs.forEach(function (a) { const q = rule[a]; o[a] = (q.a * row + q.b * col + q.k) % 3; }); return o; }
+  function key(o) { return attrs.map(function (a) { return o[a]; }).join(''); }
+  const ans = cell(2, 2), seen = {}; seen[key(ans)] = 1;
+  const wrong = [];
+  let guard = 0;
+  while (wrong.length < 5 && guard++ < 300) {
+    const o = {}; attrs.forEach(function (a) { o[a] = ans[a]; });
+    const nch = r() < 0.55 ? 1 : 2;
+    const pool = iq_shuf(r, vary.concat(r() < 0.35 ? attrs : []));
+    let done = 0;
+    for (let i = 0; i < pool.length && done < nch; i++) {
+      const a = pool[i];
+      if (o[a] !== ans[a]) continue;
+      o[a] = (ans[a] + iq_ri(r, 1, 2)) % 3; done++;
+    }
+    if (!seen[key(o)]) { seen[key(o)] = 1; wrong.push(o); }
+  }
+  let html = '<div class="mgrid">';
+  for (let rr = 0; rr < 3; rr++) for (let cc = 0; cc < 3; cc++)
+    html += '<div class="mc">' + (rr === 2 && cc === 2 ? iq_unknownSvg() : iq_cellSvg(cell(rr, cc), true)) + '</div>';
+  html += '</div>';
+  const q = { cat: 'mat', title: 'أي شكل يكمل المصفوفة؟', html: html, time: 40 + d * 3, optsGrid: 3 };
+  return iq_finish(r, q, iq_cellSvg(ans, true), wrong.map(function (o) { return iq_cellSvg(o, true); }));
+}
+
+// ---------- 3) mental rotation of polyominoes ----------
+function iq_norm(cells) {
+  let mx = 1e9, my = 1e9;
+  cells.forEach(function (c) { mx = Math.min(mx, c[0]); my = Math.min(my, c[1]); });
+  return cells.map(function (c) { return [c[0] - mx, c[1] - my]; });
+}
+function iq_rot90(cells) { return iq_norm(cells.map(function (c) { return [-c[1], c[0]]; })); }
+function iq_mirror(cells) { return iq_norm(cells.map(function (c) { return [-c[0], c[1]]; })); }
+function iq_pkey(cells) {
+  const m = cells[0];
+  return cells.slice(1).map(function (c) { return c[0] + ',' + c[1]; }).sort().join(';') + '|' + m[0] + ',' + m[1];
+}
+function iq_polyGen(r, n) {
+  for (let tries = 0; tries < 50; tries++) {
+    const cells = [[0, 0]];
+    let guard = 0;
+    while (cells.length < n && guard++ < 300) {
+      const b = iq_pick(r, cells), dir = iq_pick(r, [[1, 0], [-1, 0], [0, 1], [0, -1]]);
+      const x = b[0] + dir[0], y = b[1] + dir[1];
+      if (!cells.some(function (c) { return c[0] === x && c[1] === y; })) cells.push([x, y]);
+    }
+    const nm = iq_norm(cells);
+    let mx = 0, my = 0; nm.forEach(function (c) { mx = Math.max(mx, c[0]); my = Math.max(my, c[1]); });
+    if (mx <= 3 && my <= 3) return nm;
+  }
+  return iq_norm([[0, 0], [1, 0], [2, 0], [2, 1]]);
+}
+function iq_connected(cells) {
+  if (!cells.length) return false;
+  const left = cells.slice(1), stack = [cells[0]], seen = [cells[0]];
+  while (stack.length) {
+    const c = stack.pop();
+    for (let i = left.length - 1; i >= 0; i--) {
+      if (Math.abs(left[i][0] - c[0]) + Math.abs(left[i][1] - c[1]) === 1) { stack.push(left[i]); seen.push(left[i]); left.splice(i, 1); }
+    }
+  }
+  return seen.length === cells.length;
+}
+function iq_rotN(cells, k) { let c = cells; for (let i = 0; i < k; i++) c = iq_rot90(c); return c; }
+function iq_rotQ(r, d) {
+  const n = d <= 3 ? 4 : d <= 6 ? 5 : 6, nopt = d <= 5 ? 4 : 5;
+  const color = iq_pick(r, IQ_COLORS);
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const S = iq_polyGen(r, n);
+    const rotKeys = {}; for (let k = 0; k < 4; k++) rotKeys[iq_pkey(iq_rotN(S, k))] = 1;
+    const correct = iq_rotN(S, iq_ri(r, 1, 3));
+    const wrong = [], seen = {}; seen[iq_pkey(correct)] = 1;
+    const cand = [];
+    const M = iq_mirror(S);
+    if (!rotKeys[iq_pkey(M)]) { for (let k = 0; k < 4; k++) cand.push(iq_rotN(M, k)); }
+    for (let t = 0; t < 40; t++) {
+      const i = iq_ri(r, 1, S.length - 1);
+      const rest = S.filter(function (c, j) { return j !== i; });
+      if (!iq_connected(rest)) continue;
+      const base = iq_pick(r, rest), dir = iq_pick(r, [[1, 0], [-1, 0], [0, 1], [0, -1]]);
+      const nx = base[0] + dir[0], ny = base[1] + dir[1];
+      if (rest.some(function (c) { return c[0] === nx && c[1] === ny; })) continue;
+      cand.push(iq_rotN(iq_norm(rest.concat([[nx, ny]])), iq_ri(r, 0, 3)));
+    }
+    iq_shuf(r, cand).forEach(function (c) {
+      const key = iq_pkey(c);
+      let mx = 0, my = 0; c.forEach(function (p) { mx = Math.max(mx, p[0]); my = Math.max(my, p[1]); });
+      if (wrong.length < nopt - 1 && !rotKeys[key] && !seen[key] && mx <= 3 && my <= 3) { seen[key] = 1; wrong.push(c); }
+    });
+    if (wrong.length < nopt - 1) continue;
+    const q = {
+      cat: 'rot', title: 'أي خيار هو نفس الشكل بعد تدويره فقط (بدون قلب)؟ النقطة السوداء علامة تساعدك',
+      html: '<div class="rotmain">' + iq_polySvg(S, color) + '</div>', time: 45 + d * 4, optsGrid: nopt === 4 ? 2 : 3
+    };
+    return iq_finish(r, q, iq_polySvg(correct, color), wrong.map(function (c) { return iq_polySvg(c, color); }));
+  }
+  return iq_seqQ(r, d);
+}
+
+// ---------- 4) logic ----------
+const IQ_NAMES = ['أحمد', 'سامي', 'كريم', 'هاني', 'مروان', 'ياسر', 'عمر', 'زياد', 'خالد', 'طارق'];
+const IQ_PAIRS = [
+  { hi: 'أطول', lo: 'أقصر', noun: 'الطول' }, { hi: 'أسرع', lo: 'أبطأ', noun: 'السرعة' },
+  { hi: 'أثقل', lo: 'أخف', noun: 'الوزن' }, { hi: 'أكبر سناً', lo: 'أصغر سناً', noun: 'العمر' }
+];
+const IQ_NONS = ['بولات', 'كيرات', 'زومات', 'تيفات', 'ميرات', 'فلات', 'رونات', 'دينات'];
+const IQ_DAYS = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+function iq_lgOrder(r, d) {
+  const n = d <= 3 ? 3 : d <= 6 ? 4 : 5;
+  const names = iq_shuf(r, IQ_NAMES).slice(0, n), P = iq_pick(r, IQ_PAIRS);
+  const st = [];
+  for (let i = 0; i < n - 1; i++) {
+    if (d >= 5 && r() < 0.4) st.push(names[i + 1] + ' ' + P.lo + ' من ' + names[i] + '.');
+    else st.push(names[i] + ' ' + P.hi + ' من ' + names[i + 1] + '.');
+  }
+  let title, ans;
+  if (d <= 5) {
+    if (r() < 0.5) { title = 'من الأكثر في ' + P.noun + '؟'; ans = names[0]; }
+    else { title = 'من الأقل في ' + P.noun + '؟'; ans = names[n - 1]; }
+  } else {
+    const k = iq_ri(r, 2, n - 1);
+    title = 'رتّبهم من الأعلى في ' + P.noun + '. من يأتي في المركز ' + k + '؟'; ans = names[k - 1];
+  }
+  return { cat: 'logic', title: title, html: '<div class="stm">' + iq_shuf(r, st).map(function (s) { return '<p>' + s + '</p>'; }).join('') + '</div>', time: 30 + d * 3, opts: iq_shuf(r, names), ansText: ans };
+}
+function iq_lgSyl(r, d) {
+  const w = iq_shuf(r, IQ_NONS), X = w[0], Y = w[1], Z = w[2];
+  const A = function (x) { return 'ال' + x; };
+  const T = [
+    { s: ['كل ' + A(X) + ' هي ' + Y + '.', 'كل ' + A(Y) + ' هي ' + Z + '.'], q: 'هل كل ' + A(X) + ' هي ' + Z + '؟', a: 'نعم', lv: 1 },
+    { s: ['لا شيء من ' + A(X) + ' هو ' + Y + '.', 'كل ' + A(Z) + ' هي ' + X + '.'], q: 'هل أي من ' + A(Z) + ' هو ' + Y + '؟', a: 'لا', lv: 1 },
+    { s: ['كل ' + A(X) + ' هي ' + Y + '.'], q: 'هل كل ' + A(Y) + ' هي ' + X + '؟', a: 'لا يمكن التحديد', lv: 1 },
+    { s: ['كل ' + A(X) + ' هي ' + Y + '.', 'بعض ' + A(Y) + ' هي ' + Z + '.'], q: 'هل بعض ' + A(X) + ' هي ' + Z + '؟', a: 'لا يمكن التحديد', lv: 5 },
+    { s: ['كل ' + A(X) + ' هي ' + Y + '.', 'لا شيء من ' + A(Y) + ' هو ' + Z + '.'], q: 'هل أي من ' + A(X) + ' هو ' + Z + '؟', a: 'لا', lv: 5 },
+    { s: ['بعض ' + A(X) + ' هي ' + Y + '.', 'كل ' + A(Y) + ' هي ' + Z + '.'], q: 'هل بعض ' + A(X) + ' هي ' + Z + '؟', a: 'نعم', lv: 5 }
+  ].filter(function (t) { return t.lv <= (d >= 5 ? 5 : 1); });
+  const t = iq_pick(r, T);
+  return { cat: 'logic', title: t.q, html: '<div class="stm">' + t.s.map(function (s) { return '<p>' + s + '</p>'; }).join('') + '</div>', time: 30 + d * 3, opts: ['نعم', 'لا', 'لا يمكن التحديد'], ansText: t.a };
+}
+function iq_lgRiddle(r, d) {
+  for (let i = 0; i < 60; i++) {
+    let txt, ans;
+    if (d <= 4) {
+      const x = iq_ri(r, 2, 12), m = iq_ri(r, 2, 5), s = iq_ri(r, 1, 9), plus = r() < 0.5;
+      txt = 'فكرت في عدد، ضربته في ' + m + ' ثم ' + (plus ? 'أضفت ' : 'طرحت ') + s + ' فكان الناتج ' + (x * m + (plus ? s : -s)) + '. ما العدد؟'; ans = x;
+    } else if (d <= 7) {
+      const x = iq_ri(r, 2, 15), a = iq_ri(r, 1, 9), m = iq_ri(r, 2, 5);
+      txt = 'فكرت في عدد، أضفت إليه ' + a + ' ثم ضربت الناتج في ' + m + ' فكان ' + ((x + a) * m) + '. ما العدد؟'; ans = x;
+    } else {
+      const x = iq_ri(r, 2, 9), m = iq_ri(r, 2, 3), a = iq_ri(r, 1, 9), b = iq_pick(r, [2, 3, 4, 5]);
+      if ((x * m + a) % b !== 0) continue;
+      txt = 'فكرت في عدد، ضربته في ' + m + ' ثم أضفت ' + a + ' ثم قسمت الناتج على ' + b + ' فكان ' + ((x * m + a) / b) + '. ما العدد؟'; ans = x;
+    }
+    const opts = [String(ans)].concat(iq_numOpts(r, ans, 1, 4).map(String));
+    return { cat: 'logic', title: 'لغز العدد', html: '<div class="stm"><p>' + txt + '</p></div>', time: 30 + d * 4, opts: iq_shuf(r, opts), ansText: String(ans), optsLtr: true };
+  }
+  return iq_lgOrder(r, d);
+}
+function iq_lgOdd(r, d) {
+  let good, bad, ruleTxt;
+  if (d <= 4) {
+    const k = iq_ri(r, 3, 9), s = iq_ri(r, 2, 9);
+    let v = s; good = [];
+    for (let i = 0; i < 4; i++) { good.push(k * v); v += iq_ri(r, 1, 3); }
+    let b; do { b = iq_ri(r, 12, 70); } while (b % k === 0);
+    bad = b;
+  } else if (d <= 7) {
+    const roots = iq_shuf(r, [2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+    good = roots.map(function (x) { return x * x; });
+    let b; do { b = iq_ri(r, 5, 80); } while (Math.sqrt(b) % 1 === 0);
+    bad = b;
+  } else if (r() < 0.5) {
+    good = iq_shuf(r, [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]).slice(0, 4);
+    bad = iq_pick(r, [9, 15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 55, 57, 63, 65, 77, 85, 91]);
+  } else {
+    good = iq_shuf(r, [2, 4, 8, 16, 32, 64, 128]).slice(0, 4);
+    bad = iq_pick(r, [12, 24, 40, 48, 96, 20, 36, 72, 100, 80]);
+  }
+  const all = iq_shuf(r, good.concat([bad])).map(String);
+  return { cat: 'logic', title: 'أي عدد لا ينتمي للمجموعة؟', html: '<div class="stm"><p>أربعة من هذه الأعداد تجمعهم قاعدة واحدة.</p></div>', time: 30 + d * 3, opts: all, ansText: String(bad), optsLtr: true };
+}
+function iq_lgDay(r, d) {
+  const s = iq_ri(r, 0, 6), back = d >= 6 && r() < 0.5;
+  const N = d <= 3 ? iq_ri(r, 3, 12) : d <= 7 ? iq_ri(r, 15, 60) : iq_ri(r, 60, 200);
+  const idx = ((s + (back ? -N : N)) % 7 + 7) % 7;
+  return { cat: 'logic', title: 'اليوم هو ' + IQ_DAYS[s] + '. ما اليوم ' + (back ? 'قبل ' : 'بعد ') + N + ' يوماً؟', html: '', time: 25 + d * 3, opts: iq_shuf(r, IQ_DAYS).filter(function (x, i, a) { return x === IQ_DAYS[idx] || a.indexOf(x) % 2 === 0; }).slice(0, 4), ansText: IQ_DAYS[idx], fixDay: true };
+}
+function iq_lgAge(r, d) {
+  const y = iq_ri(r, 4, 15), k = iq_ri(r, 2, 4);
+  return { cat: 'logic', title: 'عمر الأب ' + (k === 2 ? 'ضعف' : k + ' أضعاف') + ' عمر ابنه، ومجموع عمريهما ' + (y * (k + 1)) + '. كم عمر الابن؟', html: '', time: 30 + d * 4, opts: [String(y)].concat(iq_numOpts(r, y, 1, 4).map(String)), ansText: String(y), optsLtr: true };
+}
+function iq_logicQ(r, d) {
+  const g = d <= 3 ? [iq_lgOrder, iq_lgSyl, iq_lgRiddle, iq_lgOdd, iq_lgDay]
+    : d <= 6 ? [iq_lgOrder, iq_lgSyl, iq_lgRiddle, iq_lgOdd, iq_lgDay, iq_lgAge]
+    : [iq_lgOrder, iq_lgSyl, iq_lgRiddle, iq_lgOdd, iq_lgDay, iq_lgAge, iq_lgSyl];
+  const q = iq_pick(r, g)(r, d);
+  if (q.fixDay) {
+    // make sure exactly 4 distinct day options including the correct one
+    const wrong = IQ_DAYS.filter(function (x) { return x !== q.ansText; });
+    q.opts = iq_shuf(r, [q.ansText].concat(iq_shuf(r, wrong).slice(0, 3)));
+  }
+  q.ans = q.opts.indexOf(q.ansText);
+  return q;
+}
+
+// ---------- 5) memory (interactive, rendered by the game) ----------
+function iq_memQ(r, d) {
+  const g = d <= 4 ? 3 : d <= 8 ? 4 : 5;
+  const count = d <= 2 ? 3 : d <= 4 ? 4 : d <= 6 ? 5 : d <= 8 ? 6 : 7;
+  const ordered = d >= 8;
+  const all = []; for (let i = 0; i < g * g; i++) all.push(i);
+  const tiles = iq_shuf(r, all).slice(0, count);
+  return {
+    cat: 'mem', type: 'memory', g: g, tiles: tiles, ordered: ordered,
+    title: ordered ? 'احفظ ترتيب الإضاءة ثم اضغط المربعات بنفس الترتيب' : 'احفظ المربعات المضيئة ثم اضغطها',
+    showMs: ordered ? 650 : 1100 + count * 300, time: 12 + count * 3
+  };
+}
+
+// ---------- 6) speed maths ----------
+function iq_mathQ(r, d) {
+  let expr, ans;
+  if (d <= 2) {
+    const a = iq_ri(r, 10, 60), b = iq_ri(r, 7, 49);
+    if (r() < 0.4) { expr = a + ' + ' + b + ' = ?'; ans = a + b; } else { expr = (a + b) + ' − ' + b + ' = ?'; ans = a; }
+  } else if (d <= 4) {
+    const a = iq_ri(r, 3, 9), b = iq_ri(r, 4, 14);
+    if (r() < 0.35) { expr = a + ' × ? = ' + (a * b); ans = b; } else { expr = a + ' × ' + b + ' = ?'; ans = a * b; }
+  } else if (d <= 6) {
+    const a = iq_ri(r, 6, 15), b = iq_ri(r, 4, 12), c = iq_ri(r, 3, 40);
+    expr = a + ' × ' + b + ' − ' + c + ' = ?'; ans = a * b - c;
+  } else if (d <= 8) {
+    const a = iq_ri(r, 7, 25), b = iq_ri(r, 5, 25), c = iq_ri(r, 3, 9);
+    expr = '(' + a + ' + ' + b + ') × ' + c + ' = ?'; ans = (a + b) * c;
+  } else {
+    const a = iq_ri(r, 6, 16), b = iq_ri(r, 3, 12), c = iq_ri(r, 4, 14), e = iq_ri(r, 3, 12);
+    if (r() < 0.5) { expr = a + ' × ' + b + ' + ' + c + ' × ' + e + ' = ?'; ans = a * b + c * e; }
+    else { const x = iq_ri(r, 11, 30), y = iq_ri(r, 3, 10); expr = x + '² − ' + y + '² = ?'; ans = x * x - y * y; }
+  }
+  const q = { cat: 'math', title: 'احسب بسرعة', html: '<div class="mexpr" dir="ltr">' + expr + '</div>', time: d <= 2 ? 12 : d <= 4 ? 15 : d <= 6 ? 20 : d <= 8 ? 25 : 30, optsLtr: true };
+  const st = d <= 2 ? 1 : 3;
+  return iq_finish(r, q, String(ans), iq_numOpts(r, ans, st, 4).map(String));
+}
+
+function iq_make(cat, d, r) {
+  d = Math.max(1, Math.min(10, Math.round(d)));
+  let q;
+  if (cat === 'seq') q = iq_seqQ(r, d);
+  else if (cat === 'mat') q = iq_matQ(r, d);
+  else if (cat === 'rot') q = iq_rotQ(r, d);
+  else if (cat === 'logic') q = iq_logicQ(r, d);
+  else if (cat === 'mem') q = iq_memQ(r, d);
+  else q = iq_mathQ(r, d);
+  q.diff = d;
+  return q;
+}
+
+// ---------- ability / IQ maths ----------
+function iq_pExp(theta, d) { return 1 / (1 + Math.exp(-(theta - d) * 0.9)); }
+function iq_upd(theta, d, ok, k, fast) {
+  let delta = k * ((ok ? 1 : 0) - iq_pExp(theta, d));
+  if (ok && fast) delta *= 1.12;
+  return Math.max(0.5, Math.min(10.5, theta + delta));
+}
+function iq_toIQ(theta) { return Math.round(Math.max(65, Math.min(150, 70 + (theta - 1) * 80 / 9.5))); }
+function iq_pct(iq) {
+  const z = (iq - 100) / 15, x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+  const poly = ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
+  const erf = 1 - poly * Math.exp(-x * x), s = z >= 0 ? erf : -erf;
+  return Math.max(0.1, Math.min(99.9, Math.round(0.5 * (1 + s) * 1000) / 10));
+}
+function iq_rank(iq) {
+  if (iq >= 145) return { t: 'عبقري', e: '👑' };
+  if (iq >= 130) return { t: 'ذكاء متميز جداً', e: '🚀' };
+  if (iq >= 115) return { t: 'ذكاء مرتفع', e: '🔥' };
+  if (iq >= 100) return { t: 'فوق المتوسط', e: '⚡' };
+  if (iq >= 85) return { t: 'متوسط', e: '👍' };
+  return { t: 'قدرات قابلة للتطوير', e: '🌱' };
+}
+
+// ===== audio.js =====
+// Spark IQ - SOUND department: tiny WebAudio blips.
+const IQA = { ctx: null, on: true };
+function iqa_ctx() {
+  if (!IQA.ctx) { try { IQA.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { IQA.ctx = null; } }
+  if (IQA.ctx && IQA.ctx.state === 'suspended') IQA.ctx.resume();
+  return IQA.ctx;
+}
+function iqa_tone(f, t0, dur, type, vol) {
+  const c = iqa_ctx(); if (!c || !IQA.on) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine'; o.frequency.value = f;
+  const t = c.currentTime + t0;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function iqa_click() { iqa_tone(520, 0, 0.06, 'triangle', 0.08); }
+function iqa_ok() { iqa_tone(660, 0, 0.12, 'sine', 0.13); iqa_tone(880, 0.09, 0.18, 'sine', 0.13); }
+function iqa_bad() { iqa_tone(190, 0, 0.22, 'sawtooth', 0.09); iqa_tone(150, 0.12, 0.25, 'sawtooth', 0.09); }
+function iqa_tick() { iqa_tone(900, 0, 0.04, 'square', 0.04); }
+function iqa_coin() { iqa_tone(1100, 0, 0.07, 'square', 0.06); iqa_tone(1500, 0.06, 0.1, 'square', 0.06); }
+function iqa_fan() { [523, 659, 784, 1047].forEach(function (f, i) { iqa_tone(f, i * 0.13, 0.3, 'triangle', 0.14); }); }
+function iqa_flash() { iqa_tone(740, 0, 0.18, 'sine', 0.1); }
+
+// ===== game.js =====
+// Spark IQ - PROGRAMMER department: screens, flow, adaptive test, training, daily challenge.
+function iqLd(k, d) { try { const v = localStorage.getItem('sparkiq_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+function iqSv(k, v) { try { localStorage.setItem('sparkiq_' + k, JSON.stringify(v)); } catch (e) { } }
+const IQS = {
+  coins: iqLd('coins', 0), best: iqLd('best', 0), hist: iqLd('hist', []), streak: iqLd('streak', 0),
+  lastDaily: iqLd('lastDaily', ''), daily: iqLd('daily', null), reward: iqLd('reward', ''), snd: iqLd('snd', true), tests: iqLd('tests', 0)
+};
+IQA.on = IQS.snd;
+function iqSave(k) { iqSv(k, IQS[k]); }
+function iqToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function iqYesterday() { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function iqEl(id) { return document.getElementById(id); }
+function iqScr(html) { iqEl('app').innerHTML = '<div class="scr pop">' + html + '</div>'; }
+function iqToast(t) {
+  const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d);
+  setTimeout(function () { d.remove(); }, 1600);
+}
+function iqModal(html) { const m = iqEl('modal'); m.innerHTML = '<div class="mbox">' + html + '</div>'; m.classList.add('on'); }
+function iqCloseModal() { iqEl('modal').classList.remove('on'); }
+
+let IQR = null;   // current run
+function iqStopTimers() {
+  if (!IQR) return;
+  clearInterval(IQR.iv);
+  (IQR.tmo || []).forEach(clearTimeout);
+  IQR.tmo = [];
+}
+
+// ---------- home ----------
+function iqHome() {
+  iqStopTimers(); IQR = null; iqCloseModal();
+  const t = iqToday(), doneToday = IQS.daily && IQS.daily.date === t, canReward = IQS.reward !== t;
+  iqScr(
+    '<div class="top"><div class="pill">🪙 ' + IQS.coins + '</div><div class="row" style="flex:none;gap:8px">' +
+    '<div class="ib" onclick="iqHistory()">📊</div><div class="ib" id="sndb" onclick="iqSound()">' + (IQS.snd ? '🔊' : '🔇') + '</div></div></div>' +
+    '<div class="brain">🧠</div><div class="logo"><b>SPARK IQ</b><span>اختبر ذكاءك بأسئلة لا تنتهي</span></div>' +
+    '<div class="stats"><div class="card"><b>' + (IQS.best || '—') + '</b><span>أعلى نتيجة IQ</span></div>' +
+    '<div class="card"><b>' + IQS.tests + '</b><span>اختبارات</span></div><div class="card"><b>🔥 ' + IQS.streak + '</b><span>أيام متتالية</span></div></div>' +
+    '<button class="btn" onclick="iqTestIntro()">🎯 اختبار الذكاء<small>24 سؤالاً تتكيف مع مستواك</small></button>' +
+    '<div class="row"><button class="btn vi" onclick="iqTrainMenu()">🏋️ تدريب<small>بدون ضغط</small></button>' +
+    '<button class="btn pk" onclick="iqDailyStart()">📅 تحدي اليوم<small>' + (doneToday ? 'تم ✓ (' + IQS.daily.score + '/5)' : '5 أسئلة جديدة') + '</small></button></div>' +
+    (canReward ? '<button class="btn gh" onclick="iqReward()">🎁 مكافأة اليوم +25 عملة</button>' : '') +
+    '<p class="note">الاختبار ترفيهي وتقديري، ولا يغني عن اختبار ذكاء معتمد.</p>'
+  );
+}
+function iqSound() { IQS.snd = !IQS.snd; IQA.on = IQS.snd; iqSave('snd'); iqEl('sndb').textContent = IQS.snd ? '🔊' : '🔇'; iqa_click(); }
+function iqReward() { IQS.coins += 25; IQS.reward = iqToday(); iqSave('coins'); iqSave('reward'); iqa_coin(); iqHome(); iqToast('+25 عملة 🎁'); }
+function iqHistory() {
+  const h = IQS.hist.slice(-12).reverse();
+  iqModal('<h3>📊 آخر اختباراتك</h3>' + (h.length ? h.map(function (x) { return '<div class="hl"><span>' + x.d + '</span><b>IQ ' + x.iq + '</b></div>'; }).join('') : '<p class="mu">لسه ما عملتش اختبار.</p>') +
+    '<button class="btn gh" onclick="iqCloseModal()">إغلاق</button>');
+}
+
+// ---------- test ----------
+function iqTestIntro() {
+  iqScr('<div class="top"><div class="ib" onclick="iqHome()">✕</div><div class="pill">🪙 ' + IQS.coins + '</div></div>' +
+    '<div class="brain">🎯</div><h2 style="text-align:center">اختبار الذكاء</h2>' +
+    '<div class="card"><ul class="rules"><li>24 سؤالاً من 6 أنواع: تسلسل، مصفوفة، تدوير، منطق، ذاكرة، حساب.</li>' +
+    '<li>كل سؤال له وقت. لو جاوبت صح الأسئلة بتصعب، ولو غلطت بتسهل.</li>' +
+    '<li>مفيش تلميحات ولا تخطي في الاختبار.</li>' +
+    '<li>في الآخر بتاخد نتيجة IQ تقديرية وترتيبك بين الناس.</li></ul></div>' +
+    '<button class="btn" onclick="iqTestStart()">ابدأ الاختبار</button>');
+}
+function iqTestStart() {
+  const seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0, rng = iq_rng(seed), seq = [];
+  for (let b = 0; b < 4; b++) iq_shuf(rng, IQ_CAT_ORDER).forEach(function (c) { seq.push(c); });
+  const ct = {}, tally = {}; IQ_CAT_ORDER.forEach(function (c) { ct[c] = 4; tally[c] = [0, 0]; });
+  IQR = { mode: 'test', total: 24, i: 0, theta: 4, ct: ct, tally: tally, seq: seq, rng: rng, log: [], tmo: [] };
+  iqNext();
+}
+
+// ---------- training ----------
+function iqTrainMenu() {
+  let h = '<div class="top"><div class="ib" onclick="iqHome()">✕</div><div class="pill">🪙 ' + IQS.coins + '</div></div><h2>🏋️ التدريب</h2>' +
+    '<p class="mu">اختر نوعاً. عندك 3 قلوب، والمستوى بيزيد كل 3 إجابات صحيحة متتالية. كل إجابة صح بتديك عملات.</p><div class="cats">';
+  IQ_CAT_ORDER.forEach(function (c) { h += '<button onclick="iqTrainStart(\'' + c + '\')"><b>' + IQ_CATS[c].ico + '</b>' + IQ_CATS[c].name + '</button>'; });
+  h += '<button onclick="iqTrainStart(\'mix\')" style="grid-column:1/3"><b>🎲</b>منوّع</button></div>';
+  iqScr(h);
+}
+function iqTrainStart(cat) {
+  IQR = { mode: 'train', cat: cat, level: 1, streak: 0, lives: 3, score: 0, earned: 0, i: 0, rng: iq_rng((Date.now() ^ (Math.random() * 1e9)) >>> 0), log: [], tmo: [] };
+  iqNext();
+}
+
+// ---------- daily ----------
+function iqDailyStart() {
+  const t = iqToday();
+  if (IQS.daily && IQS.daily.date === t) { iqDailyResult(IQS.daily, true); return; }
+  const p = t.split('-'), seed = (+p[0]) * 10000 + (+p[1]) * 100 + (+p[2]), rng = iq_rng(seed * 7919), cats = [];
+  const shuf = iq_shuf(rng, IQ_CAT_ORDER), diffs = [2, 4, 5, 7, 8];
+  for (let i = 0; i < 5; i++) cats.push(shuf[i]);
+  const qs = cats.map(function (c, i) { return iq_make(c, diffs[i], rng); });
+  IQR = { mode: 'daily', total: 5, i: 0, score: 0, qs: qs, log: [], tmo: [] };
+  iqNext();
+}
+
+// ---------- question flow ----------
+function iqNext() {
+  const R = IQR; if (!R) return;
+  iqStopTimers(); R.locked = false; R.paused = false; R.hintUsed = {};
+  if (R.mode === 'test') {
+    if (R.i >= R.total) { iqFinishTest(); return; }
+    const d = Math.max(1, Math.min(10, Math.round(R.theta + (R.rng() - 0.5) * 1.4)));
+    R.q = iq_make(R.seq[R.i], d, R.rng);
+  } else if (R.mode === 'train') {
+    if (R.lives <= 0) { iqFinishTrain(); return; }
+    const c = R.cat === 'mix' ? iq_pick(R.rng, IQ_CAT_ORDER) : R.cat;
+    R.q = iq_make(c, R.level, R.rng);
+  } else {
+    if (R.i >= R.total) { iqFinishDaily(); return; }
+    R.q = R.qs[R.i];
+  }
+  R.left = R.q.time; iqShowQ();
+}
+function iqShowQ() {
+  const R = IQR, q = R.q, cat = IQ_CATS[q.cat];
+  let top;
+  if (R.mode === 'test') top = '<div class="bar" style="flex:1"><i style="width:' + (R.i / R.total * 100) + '%"></i></div>';
+  else top = '<div class="pill" style="flex:1;text-align:center">' + (R.mode === 'daily' ? 'سؤال ' + (R.i + 1) + ' من ' + R.total : 'مستوى ' + R.level + ' · ' + '❤️'.repeat(R.lives)) + '</div>';
+  let h = '<div class="top"><div class="ib" onclick="iqQuit()">✕</div>' + top + '<div class="pill">' + (R.mode === 'test' ? (R.i + 1) + '/' + R.total : '🪙 ' + IQS.coins) + '</div></div>' +
+    '<div class="bar tbar" style="margin-top:12px"><i id="tb" style="width:100%"></i></div>' +
+    '<div class="qwrap"><span class="chip">' + cat.ico + ' ' + cat.name + '</span><div class="qtitle">' + q.title + '</div>';
+  if (q.type === 'memory') {
+    h += '<div id="memMsg"></div><div class="mem" style="grid-template-columns:repeat(' + q.g + ',1fr)">';
+    for (let i = 0; i < q.g * q.g; i++) h += '<div class="mt" onclick="iqMemTap(' + i + ')"></div>';
+    h += '</div></div>';
+  } else {
+    h += q.html;
+    let maxLen = 0; q.opts.forEach(function (o) { if (o.charAt(0) !== '<') maxLen = Math.max(maxLen, o.length); });
+    const cols = q.optsGrid ? q.optsGrid : (maxLen <= 7 ? 2 : 1);
+    h += '<div class="opts c' + cols + '"' + (q.optsLtr ? ' dir="ltr"' : '') + '>';
+    q.opts.forEach(function (o, i) { h += '<button class="opt" onclick="iqPick(' + i + ')">' + o + '</button>'; });
+    h += '</div></div>';
+  }
+  if (R.mode !== 'test' && q.type !== 'memory')
+    h += '<div class="hints"><button id="h1" onclick="iqHint(1)">✂️ حذف إجابتين<br>20 🪙</button><button id="h2" onclick="iqHint(2)">⏭ تخطي<br>30 🪙</button><button id="h3" onclick="iqHint(3)">⏱ +15 ثانية<br>15 🪙</button></div>';
+  iqScr(h);
+  if (q.type === 'memory') iqMemStart();
+  iqStartTimer();
+}
+function iqStartTimer() {
+  const R = IQR; clearInterval(R.iv); R.last = performance.now();
+  R.iv = setInterval(function () {
+    const n = performance.now(), dt = Math.min(0.3, (n - R.last) / 1000); R.last = n;
+    if (R.paused || R.locked) return;
+    const before = R.left; R.left -= dt;
+    const b = iqEl('tb'); if (b) b.style.width = Math.max(0, R.left / R.q.time * 100) + '%';
+    if (R.left <= 5 && Math.ceil(before) !== Math.ceil(R.left) && R.left > 0) iqa_tick();
+    if (R.left <= 0) { R.left = 0; iqResolve(false, -1); }
+  }, 100);
+}
+function iqQuit() {
+  const R = IQR; if (!R) return; R.paused = true;
+  iqModal('<h3>تخرج من هنا؟</h3><p class="mu">' + (R.mode === 'test' ? 'الاختبار هيتلغي ومش هيتسجل.' : 'تقدمك في الجولة هيضيع.') + '</p>' +
+    '<button class="btn" onclick="iqResume()">كمّل</button><button class="btn gh" onclick="iqHome()">اخرج</button>');
+}
+function iqResume() { if (IQR) { IQR.paused = false; IQR.last = performance.now(); } iqCloseModal(); }
+document.addEventListener('visibilitychange', function () { if (document.hidden && IQR && !IQR.locked && !IQR.paused && IQR.q && IQR.q.type !== 'memory') { IQR.paused = true; iqQuit(); } });
+
+function iqPick(i) {
+  const R = IQR; if (!R || R.locked || R.paused) return;
+  iqa_click(); iqResolve(i === R.q.ans, i);
+}
+function iqHint(n) {
+  const R = IQR; if (!R || R.locked || R.hintUsed[n]) return;
+  const cost = [0, 20, 30, 15][n];
+  if (IQS.coins < cost) { iqa_bad(); iqToast('عملاتك مش كفاية'); return; }
+  IQS.coins -= cost; iqSave('coins'); R.hintUsed[n] = 1;
+  const b = iqEl('h' + n); if (b) b.disabled = true;
+  if (n === 1) {
+    const idx = []; R.q.opts.forEach(function (o, i) { if (i !== R.q.ans) idx.push(i); });
+    iq_shuf(R.rng || Math.random, idx).slice(0, 2).forEach(function (i) { document.querySelectorAll('.opt')[i].classList.add('gone'); });
+  } else if (n === 2) {
+    R.locked = true; clearInterval(R.iv);
+    if (R.mode === 'daily') { R.log.push({ cat: R.q.cat, diff: R.q.diff, ok: false }); R.i++; }
+    iqNext(); return;
+  } else R.left += 15;
+  iqa_coin();
+}
+
+// memory phase
+function iqMemStart() {
+  const R = IQR, q = R.q; R.paused = true; R.memTap = []; R.canTap = false;
+  const tiles = Array.prototype.slice.call(document.querySelectorAll('.mt')), msg = iqEl('memMsg');
+  function T(f, ms) { R.tmo.push(setTimeout(f, ms)); }
+  function clr() { tiles.forEach(function (t) { t.classList.remove('lit'); }); }
+  function begin() { msg.textContent = 'دورك! اضغط المربعات'; R.paused = false; R.last = performance.now(); R.canTap = true; }
+  msg.textContent = 'ركّز...';
+  if (!q.ordered) {
+    T(function () { q.tiles.forEach(function (i) { tiles[i].classList.add('lit'); }); iqa_flash(); }, 600);
+    T(function () { clr(); begin(); }, 600 + q.showMs);
+  } else {
+    let t = 600;
+    q.tiles.forEach(function (i) {
+      T(function () { tiles[i].classList.add('lit'); iqa_flash(); }, t);
+      T(clr, t + q.showMs); t += q.showMs + 260;
+    });
+    T(begin, t);
+  }
+}
+function iqMemTap(i) {
+  const R = IQR; if (!R || !R.canTap || R.locked || R.paused) return;
+  const q = R.q, el = document.querySelectorAll('.mt')[i];
+  if (R.memTap.indexOf(i) >= 0) return;
+  const need = q.ordered ? [q.tiles[R.memTap.length]] : q.tiles;
+  if (need.indexOf(i) < 0) { el.classList.add('bad'); R.canTap = false; iqResolve(false, i); return; }
+  R.memTap.push(i); el.classList.add('good'); iqa_click();
+  if (R.memTap.length === q.tiles.length) { R.canTap = false; iqResolve(true, i); }
+}
+
+function iqResolve(ok, picked) {
+  const R = IQR; if (!R || R.locked) return;
+  R.locked = true; clearInterval(R.iv); R.canTap = false;
+  const q = R.q, fast = R.left > q.time * 0.5;
+  if (ok) iqa_ok(); else iqa_bad();
+  if (R.mode === 'test') {
+    const kk = Math.max(0.35, 0.95 - R.i * 0.025);
+    R.theta = iq_upd(R.theta, q.diff, ok, kk, fast);
+    R.ct[q.cat] = iq_upd(R.ct[q.cat], q.diff, ok, kk * 1.4, fast);
+    R.tally[q.cat][1]++; if (ok) R.tally[q.cat][0]++;
+  } else if (R.mode === 'train') {
+    if (ok) { R.streak++; R.score++; const c = 2 + q.diff; R.earned += c; IQS.coins += c; iqSave('coins'); if (R.streak % 3 === 0) R.level = Math.min(10, R.level + 1); }
+    else { R.lives--; R.streak = 0; }
+  } else if (ok) R.score++;
+  R.log.push({ cat: q.cat, diff: q.diff, ok: ok });
+  const opts = document.querySelectorAll('.opt');
+  if (q.type === 'memory') {
+    if (R.mode !== 'test' && !ok) document.querySelectorAll('.mt').forEach(function (t, i) { if (q.tiles.indexOf(i) >= 0 && !t.classList.contains('good')) t.classList.add('show'); });
+  } else if (R.mode === 'test') { if (picked >= 0 && opts[picked]) opts[picked].classList.add('sel'); }
+  else {
+    if (opts[q.ans]) opts[q.ans].classList.add('good');
+    if (!ok && picked >= 0 && opts[picked]) opts[picked].classList.add('bad');
+  }
+  const delay = R.mode === 'test' ? 450 : ok ? 700 : 1300;
+  R.tmo.push(setTimeout(function () { R.i++; iqNext(); }, delay));
+}
+
+// ---------- results ----------
+function iqFinishTest() {
+  const R = IQR, theta = R.theta, iq = iq_toIQ(theta), rk = iq_rank(iq), pct = iq_pct(iq);
+  let correct = 0; R.log.forEach(function (x) { if (x.ok) correct++; });
+  const coins = 20 + correct * 4; IQS.coins += coins; IQS.tests++;
+  if (iq > IQS.best) IQS.best = iq;
+  const d = new Date(); IQS.hist.push({ iq: iq, d: d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() });
+  if (IQS.hist.length > 40) IQS.hist = IQS.hist.slice(-40);
+  ['coins', 'best', 'hist', 'tests'].forEach(iqSave);
+  iqa_fan();
+  let bars = '';
+  IQ_CAT_ORDER.forEach(function (c) {
+    const v = R.ct[c], w = Math.max(4, Math.min(100, (v - 0.5) / 10 * 100));
+    bars += '<div class="catrow"><span>' + IQ_CATS[c].ico + ' ' + IQ_CATS[c].name + '</span><div class="bar"><i style="width:' + w + '%"></i></div><em>' + v.toFixed(1) + '</em></div>';
+  });
+  IQR = { mode: 'result', result: { iq: iq, rk: rk, pct: pct, ct: R.ct, correct: correct, total: R.total } };
+  iqScr('<div class="top"><div class="ib" onclick="iqHome()">✕</div><div class="pill">🪙 +' + coins + '</div></div>' +
+    '<div class="ring"><div><b id="iqnum">65</b><small>IQ</small></div></div>' +
+    '<div class="rank">' + rk.e + ' ' + rk.t + '</div>' +
+    '<p class="mu" style="text-align:center">نتيجتك أعلى من <b style="color:var(--cy)">' + pct + '%</b> من الناس<br>إجابات صحيحة: ' + correct + ' من ' + R.total + '</p>' +
+    '<div class="card">' + bars + '<p class="note" style="margin:4px 0 0">القوة في كل نوع من 10</p></div>' +
+    '<button class="btn pk" onclick="iqShare()">📤 شارك بطاقة نتيجتك</button>' +
+    '<div class="row"><button class="btn" onclick="iqTestIntro()">🔁 اختبار تاني</button><button class="btn gh" onclick="iqHome()">الرئيسية</button></div>' +
+    '<p class="note">النتيجة تقدير ترفيهي مبني على أدائك في هذه الأسئلة (هامش خطأ كبير)، ولا تغني عن اختبار ذكاء معتمد.</p>');
+  let n = 65; const go = setInterval(function () {
+    n += Math.max(1, Math.ceil((iq - n) / 8)); if (n >= iq) { n = iq; clearInterval(go); }
+    const e = iqEl('iqnum'); if (e) e.textContent = n; else clearInterval(go);
+  }, 40);
+}
+function iqFinishTrain() {
+  const R = IQR; iqa_fan();
+  const sc = R.score, lv = R.level, earned = R.earned;
+  iqScr('<div class="top"><div class="ib" onclick="iqHome()">✕</div><div class="pill">🪙 ' + IQS.coins + '</div></div>' +
+    '<div class="brain">🏋️</div><h2 style="text-align:center">انتهت الجولة</h2>' +
+    '<div class="stats"><div class="card"><b>' + sc + '</b><span>إجابات صحيحة</span></div><div class="card"><b>' + lv + '</b><span>أعلى مستوى</span></div><div class="card"><b>+' + earned + '</b><span>عملات</span></div></div>' +
+    '<button class="btn" onclick="iqTrainStart(\'' + R.cat + '\')">🔁 جولة تانية</button>' +
+    '<button class="btn gh" onclick="iqTrainMenu()">اختر نوعاً تاني</button><button class="btn gh" onclick="iqHome()">الرئيسية</button>');
+}
+function iqFinishDaily() {
+  const R = IQR, t = iqToday();
+  const coins = R.score * 10 + (R.score === R.total ? 20 : 0);
+  IQS.streak = IQS.lastDaily === iqYesterday() ? IQS.streak + 1 : 1; IQS.lastDaily = t;
+  IQS.coins += coins;
+  IQS.daily = { date: t, score: R.score, total: R.total, log: R.log.map(function (x) { return x.ok ? 1 : 0; }), coins: coins };
+  ['streak', 'lastDaily', 'coins', 'daily'].forEach(iqSave);
+  iqa_fan(); iqDailyResult(IQS.daily, false);
+}
+function iqDailyResult(r, again) {
+  const sq = r.log.map(function (x) { return x ? '🟩' : '🟥'; }).join('');
+  iqScr('<div class="top"><div class="ib" onclick="iqHome()">✕</div><div class="pill">🪙 ' + IQS.coins + '</div></div>' +
+    '<div class="brain">📅</div><h2 style="text-align:center">تحدي اليوم</h2><div class="sqs">' + sq + '</div>' +
+    '<p class="mu" style="text-align:center">نتيجتك ' + r.score + ' من ' + r.total + (again ? '' : ' · +' + r.coins + ' عملة') + '<br>🔥 ' + IQS.streak + ' أيام متتالية</p>' +
+    '<p class="mu" style="text-align:center">تحدي جديد بكرة. نفس الأسئلة لكل اللاعبين!</p>' +
+    '<button class="btn pk" onclick="iqShareDaily()">📤 شارك نتيجتك</button><button class="btn gh" onclick="iqHome()">الرئيسية</button>');
+}
+function iqShareText(t) {
+  if (navigator.share) { navigator.share({ text: t }).catch(function () { }); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { iqToast('اتنسخت ✓'); }); }
+}
+function iqShareDaily() {
+  const r = IQS.daily; if (!r) return;
+  iqShareText('Spark IQ - تحدي اليوم ' + r.date + '\n' + r.log.map(function (x) { return x ? '🟩' : '🟥'; }).join('') + '\n' + r.score + '/' + r.total + ' 🧠');
+}
+function iqShare() {
+  const res = IQR && IQR.result; if (!res) return;
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#0b1030'); g.addColorStop(1, '#2a1260');
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  x.textAlign = 'center'; x.direction = 'rtl';
+  const g2 = x.createLinearGradient(240, 0, 840, 0); g2.addColorStop(0, '#19e0ff'); g2.addColorStop(1, '#ff4fa8');
+  x.fillStyle = g2; x.font = '900 96px Arial'; x.fillText('SPARK IQ', 540, 190);
+  x.beginPath(); x.arc(540, 560, 250, 0, Math.PI * 2); x.lineWidth = 22; x.strokeStyle = g2; x.stroke();
+  x.fillStyle = '#fff'; x.font = '900 230px Arial'; x.fillText(String(res.iq), 540, 620);
+  x.fillStyle = '#9aa3c7'; x.font = '700 44px Arial'; x.fillText('IQ', 540, 700);
+  x.fillStyle = '#ffd23a'; x.font = '900 72px Arial'; x.fillText(res.rk.t, 540, 940);
+  x.fillStyle = '#eef1ff'; x.font = '700 48px Arial'; x.fillText('أعلى من ' + res.pct + '% من الناس', 540, 1030);
+  x.fillStyle = '#9aa3c7'; x.font = '600 34px Arial'; x.fillText('نتيجة تقديرية ترفيهية - جرّب Spark IQ وقارن نتيجتك', 540, 1240);
+  c.toBlob(function (b) {
+    if (!b) return;
+    const f = new File([b], 'spark-iq.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: 'نتيجتي في Spark IQ: ' + res.iq }).catch(function () { });
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'spark-iq.png'; a.click(); iqToast('اتحفظت الصورة'); }
+  }, 'image/png');
+}
+
+// ---------- boot ----------
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () { });
+document.addEventListener('touchstart', function () { iqa_ctx(); }, { once: true });
+iqHome();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+=== العربية ===
+الاسم: Spark IQ - سبارك آي كيو
+وصف قصير (80 حرفاً): اختبر ذكاءك بأسئلة لا تنتهي وتحدٍّ يومي جديد وقارن نتيجتك.
+
+الوصف الكامل:
+هل تعرف مستوى ذكائك؟ سبارك آي كيو يعطيك اختباراً من 24 سؤالاً تتكيّف مع أدائك: كلما أجبت صح صعبت الأسئلة، وفي النهاية تحصل على نتيجة IQ تقديرية وترتيبك بين الناس وبطاقة تشاركها مع أصحابك.
+
+6 أنواع من الأسئلة:
+- تسلسل الأرقام والحروف
+- مصفوفة الأشكال
+- تدوير الأشكال
+- المنطق والألغاز
+- الذاكرة
+- الحساب السريع
+
+أيضاً: وضع تدريب بلا ضغط، وتحدٍّ يومي بخمسة أسئلة جديدة لكل اللاعبين، وعملات وتلميحات ومكافأة يومية.
+تنبيه: النتيجة تقدير ترفيهي ولا تغني عن اختبار ذكاء معتمد.
+
+=== English ===
+Title: Spark IQ - Brain Test
+Short: Endless IQ-style puzzles, a daily challenge, and a shareable score.
+Full: Take a 24-question adaptive test with number sequences, shape matrices, mental rotation, logic, memory and speed maths. Get an estimated IQ, your percentile and a shareable card. Practice mode, daily challenge, coins and hints included. For entertainment only; not a certified IQ test.
